@@ -1,0 +1,236 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Custom properties ─── */
+:root {
+  --font-outfit:  'Outfit', sans-serif;
+  --font-jakarta: 'Plus Jakarta Sans', sans-serif;
+
+  --black:    #07090E;
+  --surface:  #0F1218;
+  --s2:       #161B24;
+  --s3:       #1C2130;
+  --blue:     #1A8CFF;
+  --blueB:    #4AABFF;
+  --white:    #EFF2F7;
+  --dim:      rgba(239, 242, 247, 0.58);
+  --dimmer:   rgba(239, 242, 247, 0.32);
+  --border:   rgba(255, 255, 255, 0.07);
+  --borderB:  rgba(255, 255, 255, 0.13);
+}
+
+/* ─── Reset ─── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  background-color: var(--black);
+  color: var(--white);
+  font-family: var(--font-jakarta), sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  line-height: 1.65;
+}
+
+/* ─── Scrollbar ─── */
+::-webkit-scrollbar            { width: 4px; }
+::-webkit-scrollbar-track      { background: var(--black); }
+::-webkit-scrollbar-thumb      { background: var(--blue); border-radius: 4px; }
+
+/* ─── Typography helpers ─── */
+.font-display { font-family: var(--font-outfit), sans-serif; }
+
+/* ─── Gradient text ─── */
+.text-gradient {
+  background: linear-gradient(130deg, #4AABFF, #88D4FF);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ─── Grid background ─── */
+.bg-grid {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.022) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* Radial mask utility */
+.mask-radial {
+  -webkit-mask-image: radial-gradient(ellipse 65% 65% at 50% 50%, black 20%, transparent 75%);
+          mask-image: radial-gradient(ellipse 65% 65% at 50% 50%, black 20%, transparent 75%);
+}
+
+/* ─── Section label pill ─── */
+.sec-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-outfit), sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--blue);
+  background: rgba(26, 140, 255, 0.07);
+  border: 1px solid rgba(26, 140, 255, 0.22);
+  padding: 5px 13px;
+  border-radius: 100px;
+  margin-bottom: 16px;
+}
+.sec-label::before {
+  content: '';
+  width: 4px;
+  height: 4px;
+  background: var(--blue);
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* ─── Glow divider ─── */
+.glow-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(26, 140, 255, 0.38), transparent);
+}
+
+/* ─── Buttons ─── */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-outfit), sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.03em;
+  color: #fff;
+  background: var(--blue);
+  padding: 12px 24px;
+  border-radius: 100px;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 0 22px rgba(26, 140, 255, 0.3);
+  white-space: nowrap;
+}
+.btn-primary:hover {
+  background: var(--blueB);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 32px rgba(26, 140, 255, 0.5);
+}
+.btn-primary:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-outfit), sans-serif;
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.03em;
+  color: var(--white);
+  background: transparent;
+  padding: 11px 22px;
+  border-radius: 100px;
+  border: 1px solid var(--borderB);
+  cursor: pointer;
+  text-decoration: none;
+  transition: border-color 0.2s, background 0.2s;
+  white-space: nowrap;
+}
+.btn-ghost:hover {
+  border-color: rgba(26, 140, 255, 0.55);
+  background: rgba(26, 140, 255, 0.05);
+}
+
+/* ─── Card base ─── */
+.card {
+  background: var(--s2);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  transition: border-color 0.3s, transform 0.3s;
+}
+.card:hover {
+  border-color: rgba(26, 140, 255, 0.3);
+  transform: translateY(-3px);
+}
+
+/* ─── Form inputs ─── */
+.nd-input {
+  width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 15px;
+  color: var(--white);
+  font-family: var(--font-jakarta), sans-serif;
+  font-size: 13px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  appearance: none;
+}
+.nd-input::placeholder { color: var(--dimmer); }
+.nd-input:focus {
+  border-color: rgba(26, 140, 255, 0.48);
+  box-shadow: 0 0 0 3px rgba(26, 140, 255, 0.08);
+}
+
+/* ─── Legal page prose ─── */
+.legal-prose h2 {
+  font-family: var(--font-outfit), sans-serif;
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 14px;
+  margin-top: 0;
+}
+.legal-prose p {
+  color: var(--dim);
+  font-size: 15px;
+  line-height: 1.8;
+  margin-bottom: 12px;
+}
+.legal-prose ul {
+  list-style: none;
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.legal-prose li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: var(--dim);
+  font-size: 14px;
+  line-height: 1.7;
+}
+.legal-prose li::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  background: var(--blue);
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-top: 8px;
+}
